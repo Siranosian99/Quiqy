@@ -16,34 +16,14 @@ class QuestionScreen extends StatelessWidget {
           children: [
             Stack(
               children: [
-                // Background container
                 Container(
+                  decoration: BoxDecoration(color: Colors.blueAccent),
                   width: double.infinity,
                   height: 250,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Colors.blueAccent, Colors.greenAccent],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                  ),
                 ),
-
-                // Question Text Positioned in center
-                Positioned.fill(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Align(
-                      alignment: Alignment.center,
-                      child: QuestionText(
-                        question: 'Which animation studio animated "Psycho Pass"?',
-                      ),
-                    ),
-                  ),
-                ),
+                QuestionText(question: "Which animation studio animated &quot;Psycho Pass&quot;?"),
               ],
             ),
-
             SizedBox(height: 100),
             Text(
               'Timer : 00:00',
