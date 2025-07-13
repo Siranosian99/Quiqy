@@ -24,7 +24,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
     super.initState();
   }
   Future<void> callData()async{
-    quizs=await ApiService().fetchData(10, 'hard', 'boolean');
+    quizs=await ApiService().fetchData(10, 'medium', 'multiple');
     setState(() {
       quizs;
     });
@@ -53,10 +53,10 @@ class _QuestionScreenState extends State<QuestionScreen> {
                     ),
                   ),
                 ),
-                QuestionText(question: quizs[0].question ?? "There is No Question Right now"),
+                QuestionText(question: quizs[1].question ?? "There is No Question Right now"),
               ],
             ),
-            SizedBox(height: 100),
+            SizedBox(height: 50),
             Text(
               'Timer : 00:00',
               textAlign: TextAlign.center,
@@ -69,12 +69,18 @@ class _QuestionScreenState extends State<QuestionScreen> {
             Text("Your Score is: 1"),
 
             SizedBox(height: 110),
+            if(quizs[0].type== 'boolean')
             Expanded(
               child: ListView.separated(
                 itemBuilder:
-                    (context, index) => AnswerContainer(),
+                    (context, index) => Column(
+                      children: [
+               AnswerContainer(answer:quizs[2].incorrectAnswers?[index] ?? "No Data"),
+                        AnswerContainer(answer:quizs[2].correctAnswer ?? "No Data"),
+                      ],
+                    ),
                 separatorBuilder: (context, index) => SizedBox(height: 12),
-                itemCount: 2,
+                itemCount: quizs[1].correctAnswer!.length,
               ),
             ),
             NextQuestionButton(txt: QuiqyTexts.nextQuestion,)

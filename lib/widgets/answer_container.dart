@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AnswerContainer extends StatelessWidget {
-  const AnswerContainer({super.key});
+ final String answer;
+  const AnswerContainer({super.key,required this.answer});
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +28,8 @@ class AnswerContainer extends StatelessWidget {
           ),
         ],
       ),
-      child: const Text(
-        'Answer Option',
+      child:  Text(
+       answer,
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
