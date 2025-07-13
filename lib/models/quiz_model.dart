@@ -33,6 +33,11 @@ class QuizModel {
     data['incorrect_answers'] = incorrectAnswers;
     return data;
   }
+
+  @override
+  String toString() {
+    return 'Question: $question\nCorrect: $correctAnswer\nOptions: $incorrectAnswers';
+  }
 }
 
 
