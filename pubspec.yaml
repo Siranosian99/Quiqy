@@ -39,6 +39,7 @@ dependencies:
   mobx: ^2.5.0
   flutter_mobx: ^2.3.0
   mobx_codegen: ^2.7.1
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
