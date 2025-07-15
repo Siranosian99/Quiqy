@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 class NextQuestionButton extends StatelessWidget {
   final String txt;
-  const NextQuestionButton({super.key,required this.txt});
+  final VoidCallback onTap;
+  const NextQuestionButton({super.key,required this.txt,required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return   InkWell(
-      onTap: () => print('Next Question'), // Replace with your action
+      onTap: onTap, // Replace with your action
       borderRadius: BorderRadius.circular(122),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
