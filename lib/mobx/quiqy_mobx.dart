@@ -1,4 +1,5 @@
 import 'package:mobx/mobx.dart';
+import 'package:quiqy/models/quiz_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../storage/shared_prefences.dart';
 part 'quiqy_mobx.g.dart';
@@ -10,6 +11,10 @@ abstract class _QuiqyStore with Store {
   int index = 0;
   @observable
   int score = 0;
+  @observable
+  ObservableList<QuizModel> quizs=ObservableList<QuizModel>();
+  @observable
+  ObservableList<String> answers=ObservableList<String>();
 
   @action
   void increaseIndex() {
@@ -18,6 +23,14 @@ abstract class _QuiqyStore with Store {
     print("Increase index:$index");
   }
 
+  @action
+  void setQuizList(List<QuizModel> data) {
+    quizs = ObservableList.of(data); // ✅ reactive assignment
+  }
+  @action
+  void setAnswersList(List<String> data) {
+    answers = ObservableList.of(data); // ✅ reactive assignment
+  }
   @action
   void resetIndex() {
     index = 0;

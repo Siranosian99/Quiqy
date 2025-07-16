@@ -31,7 +31,7 @@ class StartScreen extends StatelessWidget {
               },
             ),
             MenuListWidget(onPressed: ()async {
-             await Navigator.of(context).push(MaterialPageRoute(builder: (context) => QuestionScreen(index: 0,)));
+             await Navigator.of(context).push(MaterialPageRoute(builder: (context) => QuestionScreen()));
 
               // await ApiService().fetchData(10, 'hard','multiple');
             }, child: Text(menusSelect[0])),

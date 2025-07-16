@@ -7,7 +7,7 @@ class NextQuestionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return   InkWell(
+    return InkWell(
       onTap: onTap, // Replace with your action
       borderRadius: BorderRadius.circular(122),
       child: Container(
