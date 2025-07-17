@@ -15,8 +15,11 @@ abstract class _QuiqyStore with Store {
   @observable
   ObservableList<QuizModel> quizs = ObservableList<QuizModel>();
   @observable
-  ObservableList<String> answers = ObservableList<String>();
-
+  ObservableList<String> allAnswers = ObservableList<String>();
+  @observable
+  String correctAnswer = '';
+  @observable
+  List<String> incorrectAnswers = [];
   @action
   void increaseIndex() {
     index++;
@@ -30,10 +33,15 @@ abstract class _QuiqyStore with Store {
   }
 
   @action
-  void setAnswersList(List<String> data) {
-    answers = ObservableList.of(data);
-    print(answers);
+  void setAnswers(String correct, List<String> incorrect) {
+    correctAnswer = correct;
+    incorrectAnswers = incorrect.cast<String>(); ;
+
+    final combined = [...incorrectAnswers, correctAnswer];
+    combined.shuffle();
+    allAnswers = ObservableList<String>.of(combined);
   }
+
 
   @action
   void resetIndex() {

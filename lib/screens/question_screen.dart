@@ -35,14 +35,15 @@ class _QuestionScreenState extends State<QuestionScreen> {
   Future<void> callData() async {
     quizs = await ApiService().fetchData(50, 'medium', 'multiple');
     quiqy.setQuizList(quizs);
-    List<String>? fakeList=quizs[quiqy.index].incorrectAnswers;
-    String? correctAnswer=quizs[quiqy.index].correctAnswer ??'';
-    answers= [...?fakeList, correctAnswer]..shuffle();
-    quiqy.setAnswersList(answers);
-    print("This is The Answers:$answers");
-    // quiqy.quizs[quiqy.index].incorrectAnswers?.add(
-    //   quiqy.quizs[quiqy.index].correctAnswer ?? '',
-    // );
+    quiqy.setAnswers(quiqy.quizs[quiqy.index].correctAnswer??'', quiqy.quizs[quiqy.index].incorrectAnswers ?? []);
+    // List<String>? fakeList=quizs[quiqy.index].incorrectAnswers;
+    // String? correctAnswer=quizs[quiqy.index].correctAnswer ??'';
+    // answers= [...?fakeList, correctAnswer]..shuffle();
+    // quiqy.setAnswersList(answers);
+    // print("This is The Answers:$answers");
+    // // quiqy.quizs[quiqy.index].incorrectAnswers?.add(
+    // //   quiqy.quizs[quiqy.index].correctAnswer ?? '',
+    // // );
 
     setState(() {
       quizs;
@@ -127,12 +128,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
                             child:ListView.separated(
                               itemBuilder: (context, index) => Column(
                                 children: [
-                                
-                                 AnswerContainer(answer: quiqy.answers.name)
+                                 AnswerContainer(answer:quiqy.allAnswers[indexx])
                                 ],
                               ),
                               separatorBuilder: (context, index) => SizedBox(height: 12),
-                              itemCount: quiqy.answers.length, // ✅ Use the full list length here
+                              itemCount: quiqy.allAnswers.length, // ✅ Use the full list length here
                             ),
 
                           ),
