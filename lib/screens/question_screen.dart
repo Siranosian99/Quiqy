@@ -23,7 +23,7 @@ class QuestionScreen extends StatefulWidget {
 class _QuestionScreenState extends State<QuestionScreen> {
   List<QuizModel> quizs = [];
   List<String> answers=[];
-  late int index;
+  late int indexx;
   final quiqy = QuiqyStore();
 
   @override
@@ -32,27 +32,27 @@ class _QuestionScreenState extends State<QuestionScreen> {
     callIndex();
     super.initState();
   }
-
   Future<void> callData() async {
-    quizs = await ApiService().fetchData(25, 'medium', 'boolean');
+    quizs = await ApiService().fetchData(50, 'medium', 'multiple');
     quiqy.setQuizList(quizs);
-    List<String> fakeList=quiqy.quizs[quiqy.index].incorrectAnswers?? [];
-    String? correctAnswer=quiqy.quizs[quiqy.index].correctAnswer ??'';
-    answers= [...fakeList, correctAnswer]..shuffle();
+    List<String>? fakeList=quizs[quiqy.index].incorrectAnswers;
+    String? correctAnswer=quizs[quiqy.index].correctAnswer ??'';
+    answers= [...?fakeList, correctAnswer]..shuffle();
     quiqy.setAnswersList(answers);
-
+    print("This is The Answers:$answers");
     // quiqy.quizs[quiqy.index].incorrectAnswers?.add(
     //   quiqy.quizs[quiqy.index].correctAnswer ?? '',
     // );
 
     setState(() {
       quizs;
+      answers;
     });
   }
 
   Future<void> callIndex() async {
-    index = await SharedPrefsService().getScore() ?? 0;
-    print("Saved Index is:$index");
+    indexx = await SharedPrefsService().getScore() ?? 0;
+    print("Saved Index is:$indexx");
   }
 
   @override
@@ -64,7 +64,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
             onPressed: () {
               // quiqy.resetIndex();
               print("Quiqy Index:${quiqy.index}");
-              print("inside Page:$index");
+              print("inside Page:$indexx");
             },
             icon: Icon(Icons.transit_enterexit_sharp),
           ),
@@ -73,7 +73,8 @@ class _QuestionScreenState extends State<QuestionScreen> {
       //
       body: Observer(
         builder:
-            (_) => SafeArea(
+            (context)  =>
+          SafeArea(
               child:
                   (quiqy.quizs.isEmpty)
                       ? Center(
@@ -123,36 +124,26 @@ class _QuestionScreenState extends State<QuestionScreen> {
                           Text("Your Score is: ${quiqy.index}"),
                           SizedBox(height: 50),
                           Expanded(
-                            child: ListView.separated(
-                              itemBuilder:
-                                  (context, index) => Column(
-                                    children: [
-                                      AnswerContainer(
-                                        answer:
-                                            quiqy
-                                                .answers[quiqy.index]
-                                               ??
-                                            "No Data",
-                                      ),
-                                    ],
-                                  ),
-                              separatorBuilder:
-                                  (context, index) => SizedBox(height: 12),
-                              itemCount:
-                                  quiqy
-                                      .answers[quiqy.index]
-                                      .length ??
-                                  0,
+                            child:ListView.separated(
+                              itemBuilder: (context, index) => Column(
+                                children: [
+                                
+                                 AnswerContainer(answer: quiqy.answers.name)
+                                ],
+                              ),
+                              separatorBuilder: (context, index) => SizedBox(height: 12),
+                              itemCount: quiqy.answers.length, // ✅ Use the full list length here
                             ),
+
                           ),
+                          // Text(quiqy.quizs[index].correctAnswer ??''),
                           NextQuestionButton(
                             txt: QuiqyTexts.nextQuestion,
                             onTap: quiqy.increaseIndex,
                           ),
                         ],
                       ),
-            ),
-      ),
+    )),
     );
   }
 }

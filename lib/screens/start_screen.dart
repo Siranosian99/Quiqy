@@ -30,8 +30,8 @@ class StartScreen extends StatelessWidget {
                 print('switched to: $index');
               },
             ),
-            MenuListWidget(onPressed: ()async {
-             await Navigator.of(context).push(MaterialPageRoute(builder: (context) => QuestionScreen()));
+            MenuListWidget(onPressed: () {
+              Navigator.of(context).push(MaterialPageRoute(builder: (context) => QuestionScreen()));
 
               // await ApiService().fetchData(10, 'hard','multiple');
             }, child: Text(menusSelect[0])),
