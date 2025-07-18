@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quiqy/routes.dart';
 import 'package:quiqy/screens/question_screen.dart';
 import 'package:quiqy/screens/start_screen.dart';
 
@@ -12,9 +13,9 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Quiqy',
-      home: StartScreen(),
+      routerConfig: router,
       debugShowCheckedModeBanner: false,
     );
   }

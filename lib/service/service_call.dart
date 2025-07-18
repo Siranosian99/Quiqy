@@ -12,7 +12,7 @@ class ApiService{
     if(response.statusCode ==200){
       List<dynamic> data= response.data['results'];
       quizs = data.map((v) => QuizModel.fromJson(v)).toList();
-      // print(quizs[0]);
+
 
     }
     return quizs;

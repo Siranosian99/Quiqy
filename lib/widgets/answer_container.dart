@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 class AnswerContainer extends StatelessWidget {
  final String answer;
-  const AnswerContainer({super.key,required this.answer});
+ final VoidCallback onTap;
+  const AnswerContainer({super.key,required this.answer,required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +29,15 @@ class AnswerContainer extends StatelessWidget {
           ),
         ],
       ),
-      child:  Text(
-       answer,
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: Colors.blueAccent,
+      child:  GestureDetector(
+        onTap: onTap,
+        child: Text(
+         answer,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Colors.blueAccent,
+          ),
         ),
       ),
     );

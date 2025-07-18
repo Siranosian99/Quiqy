@@ -16,12 +16,31 @@ class SharedPrefsService {
     return _prefs!;
   }
 
-  Future<void> saveScore(int index) async {
-    await _prefs?.setInt('score', index);
+  Future<void> saveScore(int score) async {
+    await init();
+    await _prefs?.setInt('score', score);
   }
 
   Future<int?> getScore() async {
-
+    await init();
     return _prefs?.getInt('score');
+  }
+  Future<void> saveType(String type) async {
+    await init();
+    await _prefs?.setString('type', type);
+  }
+
+  Future<String?> getType() async {
+    await init();
+    return _prefs?.getString('type');
+  }
+  Future<void> saveDifficult(String diff) async {
+    await init();
+    await _prefs?.setString('diff', diff);
+  }
+
+  Future<String?> getDifficult() async {
+    await init();
+    return _prefs?.getString('diff');
   }
 }

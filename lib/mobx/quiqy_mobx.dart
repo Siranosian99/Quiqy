@@ -20,13 +20,29 @@ abstract class _QuiqyStore with Store {
   String correctAnswer = '';
   @observable
   List<String> incorrectAnswers = [];
+  @observable
+  bool isFinished=false;
+
   @action
   void increaseIndex() {
     index++;
-    SharedPrefsService().saveScore(index);
-    print("Increase index:$index");
+    // SharedPrefsService().saveScore(index);
   }
 
+  @action
+  void nextQuestion() {
+    if (index < quizs.length - 1) {
+      index++;
+      setAnswers(
+        quizs[index].correctAnswer ?? '',
+        quizs[index].incorrectAnswers ?? [],
+      );
+    }
+  }
+@action
+void finishedQuiz(){
+  isFinished=true;
+}
   @action
   void setQuizList(List<QuizModel> data) {
     quizs = ObservableList.of(data);
@@ -35,28 +51,36 @@ abstract class _QuiqyStore with Store {
   @action
   void setAnswers(String correct, List<String> incorrect) {
     correctAnswer = correct;
-    incorrectAnswers = incorrect.cast<String>(); ;
+    incorrectAnswers = incorrect.cast<String>();
 
     final combined = [...incorrectAnswers, correctAnswer];
     combined.shuffle();
     allAnswers = ObservableList<String>.of(combined);
+    print(allAnswers);
   }
-
 
   @action
   void resetIndex() {
     index = 0;
     print("Reset index:$index");
-    SharedPrefsService().saveScore(index);
+    // SharedPrefsService().saveScore(index);
   }
 
   @action
   void increaseScore() {
     score++;
+    SharedPrefsService().saveScore(score);
   }
 
   @action
   void resetScore() {
     score = 0;
+    SharedPrefsService().saveScore(score);
+  }
+
+  @action
+  void decreaseScore(){
+    score--;
+    SharedPrefsService().saveScore(score);
   }
 }
