@@ -93,7 +93,7 @@ class _QuestionScreenState extends State<QuestionScreen> with TimerMixin{
               context.goNamed('/');
               quiqy.resetIndex();
             },
-            icon: FaIcon(Icons.exit_to_app_outlined),
+            icon: Icon(Icons.exit_to_app_outlined),
           ),
         ],
       ),
